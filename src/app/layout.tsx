@@ -1,8 +1,8 @@
 
+import { SiteFooter, SiteHeader } from "@/components/layout";
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -60,8 +60,15 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body
+        id="top"
+        className="min-h-screen bg-background text-foreground antialiased"
+      >
+        <SiteHeader />
+
         {children}
+
+        <SiteFooter />
       </body>
     </html>
   );
