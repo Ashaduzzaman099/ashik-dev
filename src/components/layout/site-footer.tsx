@@ -11,7 +11,7 @@ const footerLinks = [
 ];
 
 export function SiteFooter() {
-  const currentYear = new Date().getFullYear();
+
 
   return (
     <footer className="border-t border-border bg-background">
@@ -85,7 +85,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
-            © {currentYear} ASHIK.DEV. All rights reserved.
+            © 2026 ASHIK.DEV. All rights reserved.
           </p>
 
           <Link

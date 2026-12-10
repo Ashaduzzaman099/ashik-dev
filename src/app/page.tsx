@@ -1,26 +1,9 @@
-import Link from "next/link";
 
 export default function Home() {
   return (
     <main className="container-shell flex min-h-screen flex-col">
-      {/* Header */}
-      <header className="flex items-center justify-between border-b border-border py-6">
-        <Link
-          href="/"
-          className="font-heading text-xl font-bold tracking-tight"
-          aria-label="ASHIK.DEV home"
-        >
-          ASHIK<span className="text-primary">.</span>DEV
-        </Link>
 
-        <span className="hidden text-xs font-medium tracking-[0.15em] text-muted-foreground sm:block">
-          SOFTWARE ENGINEERING PORTFOLIO
-        </span>
 
-        <span className="text-xs text-muted-foreground sm:hidden">
-          PORTFOLIO
-        </span>
-      </header>
 
       {/* Initial Hero Scaffold */}
       <section className="flex flex-1 flex-col justify-center py-24 sm:py-32">
@@ -53,14 +36,6 @@ export default function Home() {
           </span>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border py-6">
-        <p className="text-xs text-muted-foreground">
-          © 2026 ASHIK.DEV. Built with Next.js
-          and TypeScript.
-        </p>
-      </footer>
     </main>
   );
 }
