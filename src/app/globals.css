@@ -1,26 +1,178 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   ASHIK.DEV — DESIGN TOKENS
+======================================== */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Brand colors */
+  --background: #0b1118;
+  --foreground: #f4f7fa;
+
+  --surface: #111c26;
+  --surface-elevated: #16232e;
+
+  --primary: #40d99a;
+  --primary-foreground: #0b1118;
+
+  --secondary: #263441;
+  --secondary-foreground: #f4f7fa;
+
+  --muted: #1a2732;
+  --muted-foreground: #a0acb8;
+
+  --accent: #40d99a;
+  --accent-foreground: #0b1118;
+
+  --border: #263441;
+  --input: #263441;
+  --ring: #40d99a;
+
+  --card: #111c26;
+  --card-foreground: #f4f7fa;
+
+  --popover: #111c26;
+  --popover-foreground: #f4f7fa;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+
+  /* Shape */
+  --radius: 0.75rem;
+
+  /* Sidebar tokens */
+  --sidebar: #111c26;
+  --sidebar-foreground: #f4f7fa;
+  --sidebar-primary: #40d99a;
+  --sidebar-primary-foreground: #0b1118;
+  --sidebar-accent: #263441;
+  --sidebar-accent-foreground: #f4f7fa;
+  --sidebar-border: #263441;
+  --sidebar-ring: #40d99a;
 }
+
+/* ========================================
+   TAILWIND THEME MAPPING
+======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ========================================
+   BASE STYLES
+======================================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--background);
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "kern";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-space-grotesk), sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  a {
+    @apply outline-offset-4;
+  }
+
+  ::selection {
+    background: rgb(64 217 154 / 25%);
+    color: #f4f7fa;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================================
+   REUSABLE LAYOUT UTILITIES
+======================================== */
+
+@layer utilities {
+  .container-shell {
+    width: min(100% - 2rem, 1200px);
+    margin-inline: auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-spacing {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .font-heading {
+    font-family: var(--font-space-grotesk), sans-serif;
+  }
 }
