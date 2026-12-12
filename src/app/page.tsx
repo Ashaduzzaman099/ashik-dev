@@ -3,6 +3,7 @@
 //   return (
 //     <main className="container-shell flex min-h-screen flex-col">
 
+import { EngineerProfileSection } from "@/sections/engineer-profile/engineer-profile-section";
 import { HeroSection } from "@/sections/hero/hero-section";
 
 
@@ -45,6 +46,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <EngineerProfileSection />
     </>
   );
 }
