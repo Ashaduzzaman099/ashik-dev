@@ -5,7 +5,7 @@
 
 import { EngineerProfileSection } from "@/sections/engineer-profile/engineer-profile-section";
 import { HeroSection } from "@/sections/hero/hero-section";
-
+import { TechnicalArsenalSection } from "@/sections/technical-arsenal/technical-arsenal-section";
 
 
 //       {/* Initial Hero Scaffold */}
@@ -47,6 +47,7 @@ export default function Home() {
     <>
       <HeroSection />
       <EngineerProfileSection />
+      <TechnicalArsenalSection />
     </>
   );
 }
