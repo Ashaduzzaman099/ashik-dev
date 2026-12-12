@@ -3,6 +3,7 @@
 //   return (
 //     <main className="container-shell flex min-h-screen flex-col">
 
+import AcademicFoundationSection from "@/sections/academic-foundation/academic-foundation-section";
 import { EngineerProfileSection } from "@/sections/engineer-profile/engineer-profile-section";
 import { HeroSection } from "@/sections/hero/hero-section";
 import { ProfessionalOperationsSection } from "@/sections/professional-operations/professional-operations-section";
@@ -50,6 +51,7 @@ export default function Home() {
       <EngineerProfileSection />
       <TechnicalArsenalSection />
       <ProfessionalOperationsSection />
+      <AcademicFoundationSection />
     </>
   );
 }
