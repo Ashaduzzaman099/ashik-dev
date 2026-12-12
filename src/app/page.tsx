@@ -5,6 +5,7 @@
 
 import { EngineerProfileSection } from "@/sections/engineer-profile/engineer-profile-section";
 import { HeroSection } from "@/sections/hero/hero-section";
+import { ProfessionalOperationsSection } from "@/sections/professional-operations/professional-operations-section";
 import { TechnicalArsenalSection } from "@/sections/technical-arsenal/technical-arsenal-section";
 
 
@@ -48,6 +49,7 @@ export default function Home() {
       <HeroSection />
       <EngineerProfileSection />
       <TechnicalArsenalSection />
+      <ProfessionalOperationsSection />
     </>
   );
 }
