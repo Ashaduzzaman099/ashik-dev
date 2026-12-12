@@ -7,6 +7,7 @@ import AcademicFoundationSection from "@/sections/academic-foundation/academic-f
 import { EngineerProfileSection } from "@/sections/engineer-profile/engineer-profile-section";
 import { HeroSection } from "@/sections/hero/hero-section";
 import { ProfessionalOperationsSection } from "@/sections/professional-operations/professional-operations-section";
+import SystemDeploymentsSection from "@/sections/system-deployments/system-deployments-section";
 import { TechnicalArsenalSection } from "@/sections/technical-arsenal/technical-arsenal-section";
 
 
@@ -52,6 +53,7 @@ export default function Home() {
       <TechnicalArsenalSection />
       <ProfessionalOperationsSection />
       <AcademicFoundationSection />
+      <SystemDeploymentsSection />
     </>
   );
 }
