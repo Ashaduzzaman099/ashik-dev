@@ -10,6 +10,7 @@ import {
 
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { InteractiveTerminal } from "@/components/terminal/interactive-terminal";
 import {
   engineeringLab,
   labStatusLabels,
@@ -114,6 +115,7 @@ export default function EngineeringLabSection() {
             </div>
           </div>
         </div>
+        <InteractiveTerminal />
       </Container>
     </section>
   );
