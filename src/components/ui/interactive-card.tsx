@@ -18,21 +18,31 @@ export function InteractiveCard({
   return (
     <motion.div
       className={className}
-      whileHover={
-        shouldReduceMotion
-          ? undefined
-          : {
-            y: -3,
-            transition: { duration: 0.2 },
-          }
-      }
-      whileTap={
-        shouldReduceMotion
-          ? undefined
-          : { scale: 0.99 }
-      }
+      initial="rest"
+      whileHover={shouldReduceMotion ? undefined : "hover"}
+      whileTap={shouldReduceMotion ? undefined : "tap"}
+      animate="rest"
+      variants={{
+        rest: {
+          y: 0,
+          boxShadow: "0 0 0 rgba(64, 217, 154, 0)",
+          borderColor: "rgba(38, 52, 65, 1)",
+        },
+        hover: {
+          y: -5,
+          boxShadow: "0 12px 35px rgba(64, 217, 154, 0.09)",
+          borderColor: "rgba(64, 217, 154, 0.45)",
+          transition: { duration: 0.22, ease: "easeOut" },
+        },
+        tap: {
+          scale: 0.985,
+          transition: { duration: 0.12 },
+        },
+      }}
     >
-      {children}
+      <div className={className}>
+        {children}
+      </div>
     </motion.div>
   );
 }

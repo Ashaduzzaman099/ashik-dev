@@ -23,21 +23,29 @@ export function Reveal({
       initial={
         shouldReduceMotion
           ? false
-          : { opacity: 0, y: 12 }
+          : {
+            opacity: 0,
+            y: 64,
+            filter: "blur(8px)",
+          }
       }
       whileInView={
         shouldReduceMotion
           ? undefined
-          : { opacity: 1, y: 0 }
+          : {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+          }
       }
       viewport={{
         once: true,
-        amount: 0.15,
+        amount: 0.1,
       }}
       transition={{
-        duration: 0.45,
+        duration: 0.8,
         delay,
-        ease: "easeOut",
+        ease: [0.22, 1, 0.36, 1],
       }}
     >
       {children}

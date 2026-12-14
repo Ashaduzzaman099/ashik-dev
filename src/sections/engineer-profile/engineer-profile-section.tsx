@@ -11,10 +11,8 @@ const icons = [BrainCircuit, Code2, Workflow];
 export function EngineerProfileSection() {
   return (
     <Reveal>
-
-
       <section
-        id="engineer-profile"
+        id="profile"
         aria-labelledby="engineer-profile-heading"
         className="section-spacing"
       >

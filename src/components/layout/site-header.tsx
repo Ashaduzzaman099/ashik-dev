@@ -9,10 +9,10 @@ import { useEffect, useState } from "react";
 
 const navigation = [
   { label: "About", id: "profile" },
-  { label: "Arsenal", id: "arsenal" },
-  { label: "Operations", id: "operations" },
+  { label: "Arsenal", id: "technical-arsenal" },
+  { label: "Operations", id: "professional-operations" },
   { label: "Projects", id: "projects" },
-  { label: "Lab", id: "lab" },
+  { label: "Lab", id: "engineering-lab" },
   { label: "Contact", id: "contact" },
 ];
 

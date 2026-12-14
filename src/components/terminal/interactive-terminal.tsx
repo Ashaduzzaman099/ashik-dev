@@ -1,7 +1,7 @@
 
 "use client";
 
-import Link from 'next/link';
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 type TerminalLine = {
@@ -123,6 +123,7 @@ export function InteractiveTerminal() {
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-border bg-[#0B1118] shadow-xl">
+        {/* Terminal Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
@@ -137,6 +138,7 @@ export function InteractiveTerminal() {
           <span className="text-xs text-primary">● Ready</span>
         </div>
 
+        {/* Terminal History */}
         <div
           aria-live="polite"
           aria-relevant="additions"
@@ -147,7 +149,9 @@ export function InteractiveTerminal() {
             <div key={`${index}-${line.command}`}>
               {line.command !== "system" && (
                 <p className="mb-2 text-primary">
-                  <span className="text-slate-500">visitor@ashik.dev:~$</span>{" "}
+                  <span className="text-slate-500">
+                    visitor@ashik.dev:~$
+                  </span>{" "}
                   {line.command}
                 </p>
               )}
@@ -159,6 +163,7 @@ export function InteractiveTerminal() {
           ))}
         </div>
 
+        {/* Terminal Input */}
         <form
           onSubmit={handleSubmit}
           className="flex items-center gap-3 border-t border-white/10 px-4 py-4"
@@ -180,6 +185,12 @@ export function InteractiveTerminal() {
             className="min-w-0 flex-1 bg-transparent font-mono text-sm text-white outline-none placeholder:text-slate-500"
           />
 
+          {/* Animated Cursor */}
+          <span
+            className="terminal-cursor shrink-0"
+            aria-hidden="true"
+          />
+
           <button
             type="submit"
             className="rounded-lg bg-primary/10 px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
@@ -189,6 +200,7 @@ export function InteractiveTerminal() {
         </form>
       </div>
 
+      {/* Quick Commands */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="mr-1 text-xs text-muted-foreground">
           Try:
@@ -206,6 +218,7 @@ export function InteractiveTerminal() {
         ))}
       </div>
 
+      {/* Regular Navigation */}
       <div className="mt-6 rounded-xl border border-border/70 p-4">
         <p className="text-sm font-medium text-foreground">
           Prefer regular navigation?

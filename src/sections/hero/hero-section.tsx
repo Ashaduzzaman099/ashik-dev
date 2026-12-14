@@ -14,6 +14,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 
 import { Container } from "@/components/shared/container";
+import { AnimatedText } from "@/components/ui/animated-text";
 import { Reveal } from "@/components/ui/reveal";
 
 const technologies = [
@@ -91,15 +92,17 @@ export function HeroSection() {
                 {"HELLO, I'M MD ASHADUZZAMAN ASHIK"}
               </p>
 
+
               <h1
                 id="hero-heading"
                 className="max-w-3xl font-heading text-4xl font-bold leading-[1.12] tracking-tight text-primary sm:text-5xl lg:text-6xl"
               >
-                Building Digital Solutions.{" "}
+                <AnimatedText text="Building Digital Solutions." />{" "}
                 <span className="text-accent">
-                  Solving Real Problems.
+                  <AnimatedText text="Solving Real Problems." />
                 </span>
               </h1>
+
 
               <p className="mt-6 max-w-xl text-base leading-8 text-secondary sm:text-lg">
                 Software Developer

@@ -216,3 +216,68 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Day 08: Navigation and button feedback */
+
+header a {
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+header a:hover {
+  opacity: 0.8;
+}
+
+button,
+a[role="button"] {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+button:active,
+a[role="button"]:active {
+  transform: scale(0.98);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  header a,
+  button,
+  a[role="button"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+
+/* Day 08: Terminal cursor animation */
+
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -2px;
+  background-color: var(--primary);
+  animation: terminal-cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes terminal-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+    visibility: visible;
+  }
+}
+
