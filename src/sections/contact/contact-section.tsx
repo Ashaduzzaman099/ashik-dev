@@ -1,8 +1,27 @@
 
-import { ArrowUpRight, GitBranch, Mail, Send } from "lucide-react";
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  ArrowUpRight,
+  GitBranch,
+  Mail,
+  Send
+} from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
+import {
+  contactSchema,
+  type ContactFormValues,
+} from "@/lib/validations/contact";
+
+type FormStatus = {
+  type: "success" | "error";
+  message: string;
+};
 
 const contactLinks = [
   {
@@ -20,10 +39,71 @@ const contactLinks = [
 ];
 
 export function ContactSection() {
+  const [status, setStatus] = useState<FormStatus | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactSchema),
+    mode: "onBlur",
+    defaultValues: {
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+      website: "",
+    },
+  });
+
+  async function onSubmit(data: ContactFormValues) {
+    setStatus(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result: {
+        success?: boolean;
+        message?: string;
+      } = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Unable to send your message. Please try again.",
+        );
+      }
+
+      setStatus({
+        type: "success",
+        message:
+          result.message ||
+          "Your message was accepted by the email provider.",
+      });
+
+      reset();
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again later.",
+      });
+    }
+  }
+
   return (
     <section
       id="contact"
-      aria-labelledby="contact-heading"
+      aria-label="Contact"
       className="relative py-24 sm:py-28"
     >
       <Container size="xl">
@@ -34,7 +114,7 @@ export function ContactSection() {
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          {/* Contact information */}
+          {/* Contact Information */}
           <div>
             <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
               <p className="text-sm font-semibold text-foreground">
@@ -50,18 +130,15 @@ export function ContactSection() {
               <div className="mt-8 space-y-5">
                 {contactLinks.map((link) => {
                   const Icon = link.icon;
+                  const isExternal = link.href.startsWith("https://");
 
                   return (
                     <a
                       key={link.label}
                       href={link.href}
-                      target={
-                        link.href.startsWith("https://")
-                          ? "_blank"
-                          : undefined
-                      }
+                      target={isExternal ? "_blank" : undefined}
                       rel={
-                        link.href.startsWith("https://")
+                        isExternal
                           ? "noopener noreferrer"
                           : undefined
                       }
@@ -75,6 +152,7 @@ export function ContactSection() {
                         <span className="block text-xs text-muted-foreground">
                           {link.label}
                         </span>
+
                         <span className="mt-1 block break-words text-sm font-medium text-foreground">
                           {link.value}
                         </span>
@@ -95,6 +173,7 @@ export function ContactSection() {
               <p className="text-sm font-medium text-foreground">
                 Open to meaningful opportunities
               </p>
+
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 {"Let's"} connect and discuss how thoughtful engineering
                 can solve real-world problems.
@@ -102,19 +181,42 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Contact form UI */}
+          {/* Contact Form */}
           <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
             <div className="mb-7">
               <p className="text-sm font-semibold text-foreground">
                 Send a message
               </p>
+
               <p className="mt-2 text-sm text-muted-foreground">
-                Fill in the details below. Form submission and
-                validation will be connected in the next steps.
+                Share a few details and {"I'll"} be glad to connect.
               </p>
             </div>
 
-            <form className="space-y-5">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="space-y-5"
+            >
+              {/* Honeypot spam protection */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px overflow-hidden"
+              >
+                <label htmlFor="contact-website">
+                  Leave this field empty
+                </label>
+
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("website")}
+                />
+              </div>
+
+              {/* Name and Email */}
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -123,14 +225,31 @@ export function ContactSection() {
                   >
                     Name
                   </label>
+
                   <input
                     id="contact-name"
-                    name="name"
                     type="text"
                     autoComplete="name"
                     placeholder="Your name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={
+                      errors.name
+                        ? "contact-name-error"
+                        : undefined
+                    }
+                    {...register("name")}
                     className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
                   />
+
+                  {errors.name && (
+                    <p
+                      id="contact-name-error"
+                      role="alert"
+                      className="mt-2 text-xs text-red-400"
+                    >
+                      {errors.name.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -140,17 +259,35 @@ export function ContactSection() {
                   >
                     Email
                   </label>
+
                   <input
                     id="contact-email"
-                    name="email"
                     type="email"
                     autoComplete="email"
                     placeholder="you@example.com"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={
+                      errors.email
+                        ? "contact-email-error"
+                        : undefined
+                    }
+                    {...register("email")}
                     className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
                   />
+
+                  {errors.email && (
+                    <p
+                      id="contact-email-error"
+                      role="alert"
+                      className="mt-2 text-xs text-red-400"
+                    >
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
+              {/* Subject */}
               <div>
                 <label
                   htmlFor="contact-subject"
@@ -158,15 +295,33 @@ export function ContactSection() {
                 >
                   Subject
                 </label>
+
                 <input
                   id="contact-subject"
-                  name="subject"
                   type="text"
                   placeholder="What would you like to discuss?"
+                  aria-invalid={!!errors.subject}
+                  aria-describedby={
+                    errors.subject
+                      ? "contact-subject-error"
+                      : undefined
+                  }
+                  {...register("subject")}
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
                 />
+
+                {errors.subject && (
+                  <p
+                    id="contact-subject-error"
+                    role="alert"
+                    className="mt-2 text-xs text-red-400"
+                  >
+                    {errors.subject.message}
+                  </p>
+                )}
               </div>
 
+              {/* Message */}
               <div>
                 <label
                   htmlFor="contact-message"
@@ -174,27 +329,61 @@ export function ContactSection() {
                 >
                   Message
                 </label>
+
                 <textarea
                   id="contact-message"
-                  name="message"
                   rows={6}
                   placeholder="Write your message here..."
+                  aria-invalid={!!errors.message}
+                  aria-describedby={
+                    errors.message
+                      ? "contact-message-error"
+                      : undefined
+                  }
+                  {...register("message")}
                   className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
                 />
+
+                {errors.message && (
+                  <p
+                    id="contact-message-error"
+                    role="alert"
+                    className="mt-2 text-xs text-red-400"
+                  >
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
 
+              {/* Submit */}
               <button
-                type="button"
-                disabled
-                className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-[#0B1118] opacity-70 sm:w-auto"
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-[#0B1118] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 <Send size={16} aria-hidden="true" />
-                Email integration coming next
+
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
 
+              {/* Submission Status */}
+              {status && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={
+                    status.type === "success"
+                      ? "text-sm text-primary"
+                      : "text-sm text-red-400"
+                  }
+                >
+                  {status.message}
+                </p>
+              )}
+
               <p className="text-xs leading-5 text-muted-foreground">
-                This form is currently a UI preview. It does not send
-                or store messages yet.
+                Your message will be processed securely through
+                the portfolio contact service.
               </p>
             </form>
           </div>

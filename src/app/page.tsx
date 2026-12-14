@@ -4,6 +4,7 @@
 //     <main className="container-shell flex min-h-screen flex-col">
 
 import AcademicFoundationSection from "@/sections/academic-foundation/academic-foundation-section";
+import { ContactSection } from "@/sections/contact/contact-section";
 import { EngineerProfileSection } from "@/sections/engineer-profile/engineer-profile-section";
 import EngineeringLabSection from "@/sections/engineering-lab/engineering-lab-section";
 import { HeroSection } from "@/sections/hero/hero-section";
@@ -56,6 +57,7 @@ export default function Home() {
       <AcademicFoundationSection />
       <SystemDeploymentsSection />
       <EngineeringLabSection />
+      <ContactSection />
     </>
   );
 }
