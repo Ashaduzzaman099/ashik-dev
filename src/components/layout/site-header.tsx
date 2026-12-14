@@ -134,15 +134,16 @@ export function SiteHeader() {
 
         {/* Resume CTA */}
         <div className="hidden lg:block">
-          <button
-            type="button"
-            disabled
-            title="Resume will be available soon"
-            className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground opacity-60"
+          <Link
+            href="/assets/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View Resume"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             Resume
             <ArrowUpRight size={16} aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}

@@ -4,6 +4,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowUpRight,
+  Download,
   GitBranch,
   Mail,
   Send
@@ -168,7 +169,14 @@ export function ContactSection() {
                 })}
               </div>
             </div>
-
+            <a
+              href="/assets/resume.pdf"
+              download="Md-Ashaduzzaman-Ashik-Resume.pdf"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary/40 px-5 py-3.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+            >
+              <Download size={17} aria-hidden="true" />
+              Download Resume
+            </a>
             <div className="mt-6 rounded-2xl border border-border/70 p-6">
               <p className="text-sm font-medium text-foreground">
                 Open to meaningful opportunities

@@ -7,6 +7,7 @@ import {
   Braces,
   Code2,
   Database,
+  Download,
   Workflow,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -120,15 +121,15 @@ export function HeroSection() {
                 Explore My Work
                 <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
-
-              <button
-                type="button"
-                disabled
-                aria-describedby="resume-note"
-                className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-secondary opacity-65"
+              <Link
+                href="/assets/resume.pdf"
+                download="Md-Ashaduzzaman-Ashik-Resume.pdf"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
+                <Download size={17} aria-hidden="true" />
                 Download Resume
-              </button>
+              </Link>
+
 
               <Link
                 href="/#contact"
