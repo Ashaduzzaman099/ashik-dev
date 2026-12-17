@@ -122,16 +122,16 @@ export function InteractiveTerminal() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-[#0B1118] shadow-xl">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
         {/* Terminal Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-border bg-surface-elevated px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
           </div>
 
-          <span className="font-mono text-xs text-slate-400">
+          <span className="font-mono text-xs text-muted-foreground">
             ashik.dev — terminal
           </span>
 
@@ -143,20 +143,20 @@ export function InteractiveTerminal() {
           aria-live="polite"
           aria-relevant="additions"
           role="log"
-          className="max-h-80 min-h-52 space-y-4 overflow-y-auto p-4 font-mono text-sm"
+          className="max-h-80 min-h-52 space-y-4 overflow-y-auto bg-background p-4 font-mono text-sm"
         >
           {history.map((line, index) => (
             <div key={`${index}-${line.command}`}>
               {line.command !== "system" && (
                 <p className="mb-2 text-primary">
-                  <span className="text-slate-500">
+                  <span className="text-muted-foreground">
                     visitor@ashik.dev:~$
                   </span>{" "}
                   {line.command}
                 </p>
               )}
 
-              <pre className="whitespace-pre-wrap break-words font-mono text-slate-300">
+              <pre className="whitespace-pre-wrap break-words font-mono text-foreground">
                 {line.output}
               </pre>
             </div>
@@ -166,7 +166,7 @@ export function InteractiveTerminal() {
         {/* Terminal Input */}
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-3 border-t border-white/10 px-4 py-4"
+          className="flex items-center gap-3 border-t border-border bg-surface px-4 py-4"
         >
           <label
             htmlFor="terminal-command"
@@ -182,7 +182,7 @@ export function InteractiveTerminal() {
             placeholder="Type a command..."
             autoComplete="off"
             spellCheck={false}
-            className="min-w-0 flex-1 bg-transparent font-mono text-sm text-white outline-none placeholder:text-slate-500"
+            className="min-w-0 flex-1 bg-transparent font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
 
           {/* Animated Cursor */}
@@ -219,7 +219,7 @@ export function InteractiveTerminal() {
       </div>
 
       {/* Regular Navigation */}
-      <div className="mt-6 rounded-xl border border-border/70 p-4">
+      <div className="mt-6 rounded-xl border border-border/70 bg-surface p-4">
         <p className="text-sm font-medium text-foreground">
           Prefer regular navigation?
         </p>

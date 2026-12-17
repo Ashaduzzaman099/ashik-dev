@@ -1,8 +1,12 @@
 
 import { SiteFooter, SiteHeader } from "@/components/layout";
+import { ThemeProvider } from "@/components/providers/theme-provider";
+
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+
 import "./globals.css";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -46,8 +50,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B1118",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0B1118" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F7FA" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -58,17 +65,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
       <body
         id="top"
         className="min-h-screen bg-background text-foreground antialiased"
       >
-        <SiteHeader />
+        <ThemeProvider>
+          <SiteHeader />
 
-        {children}
+          {children}
 
-        <SiteFooter />
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );

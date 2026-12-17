@@ -54,7 +54,7 @@ export function ProfessionalOperationsSection() {
                         {professionalExperience.employmentType}
                       </span>
 
-                      <span className="text-xs text-secondary">
+                      <span className="text-xs text-muted-foreground">
                         {professionalExperience.period}
                       </span>
                     </div>
@@ -63,7 +63,7 @@ export function ProfessionalOperationsSection() {
                       {professionalExperience.role}
                     </h3>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-secondary">
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                       <Building2 size={16} aria-hidden="true" />
                       <span>{professionalExperience.company}</span>
                       <span aria-hidden="true">·</span>
@@ -76,7 +76,7 @@ export function ProfessionalOperationsSection() {
                   </div>
                 </div>
 
-                <p className="mt-7 max-w-3xl text-sm leading-7 text-secondary">
+                <p className="mt-7 max-w-3xl text-sm leading-7 text-muted-foreground">
                   {professionalExperience.introduction}
                 </p>
 
@@ -100,7 +100,7 @@ export function ProfessionalOperationsSection() {
                           {item.title}
                         </h4>
 
-                        <p className="mt-2 text-xs leading-6 text-secondary">
+                        <p className="mt-2 text-xs leading-6 text-muted-foreground">
                           {item.description}
                         </p>
                       </div>
@@ -127,7 +127,7 @@ export function ProfessionalOperationsSection() {
                   {professionalExperience.perspective.title}
                 </h3>
 
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-secondary">
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
                   {professionalExperience.perspective.description}
                 </p>
               </div>

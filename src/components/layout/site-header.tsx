@@ -2,10 +2,17 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from "lucide-react";
+import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const navigation = [
   { label: "About", id: "profile" },
@@ -18,17 +25,29 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { theme, resolvedTheme, setTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
+  const mounted = useSyncExternalStore(
+    () => () => { },
+    () => true,
+    () => false
+  );
+
+  const isDark = resolvedTheme === "dark";
+
+  const toggleTheme = () => {
+    setTheme(isDark ? "light" : "dark");
+  };
+
   // Derive active section for project routes.
-  const currentActiveSection =
-    pathname.startsWith("/projects")
-      ? "projects"
-      : pathname === "/"
-        ? activeSection
-        : "";
+  const currentActiveSection = pathname.startsWith("/projects")
+    ? "projects"
+    : pathname === "/"
+      ? activeSection
+      : "";
 
   // Observe homepage sections.
   useEffect(() => {
@@ -47,8 +66,7 @@ export function SiteHeader() {
         const visibleSections = entries
           .filter((entry) => entry.isIntersecting)
           .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio
+            (a, b) => b.intersectionRatio - a.intersectionRatio
           );
 
         if (visibleSections[0]) {
@@ -132,13 +150,46 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Resume CTA */}
-        <div className="hidden lg:block">
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 lg:flex">
+
+          {/* Theme Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            disabled={!mounted}
+            aria-label={
+              mounted
+                ? `Switch to ${isDark ? "light" : "dark"} mode`
+                : "Change theme"
+            }
+            title={
+              mounted
+                ? `Switch to ${isDark ? "light" : "dark"} mode`
+                : "Change theme"
+            }
+            className="relative inline-flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface text-foreground transition-all duration-300 hover:border-primary/50 hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-70"
+          >
+            {mounted && isDark ? (
+              <Sun
+                size={19}
+                aria-hidden="true"
+                className="animate-in spin-in-90 duration-300"
+              />
+            ) : (
+              <Moon
+                size={19}
+                aria-hidden="true"
+                className={mounted ? "animate-in spin-in-90 duration-300" : ""}
+              />
+            )}
+          </button>
+
+          {/* Resume */}
           <Link
             href="/assets/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="View Resume"
+            download="Md-Ashaduzzaman-Ashik-Resume.pdf"
+            title="Download Resume"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             Resume
@@ -173,6 +224,7 @@ export function SiteHeader() {
           className="border-t border-border bg-background px-4 py-5 sm:px-6 lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
+
             {navigation.map((item) => (
               <Link
                 key={item.id}
@@ -194,14 +246,40 @@ export function SiteHeader() {
               </Link>
             ))}
 
+            {/* Mobile Theme Toggle */}
             <button
               type="button"
-              disabled
-              className="mt-3 inline-flex h-11 cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground opacity-60"
+              onClick={toggleTheme}
+              disabled={!mounted}
+              className="mt-3 inline-flex h-11 items-center justify-between rounded-lg border border-border bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-secondary disabled:opacity-70"
             >
-              Resume Coming Soon
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="inline-flex items-center gap-2">
+                {mounted && isDark ? (
+                  <Sun size={17} className="text-primary" />
+                ) : (
+                  <Moon size={17} className="text-primary" />
+                )}
+
+                {mounted
+                  ? `Switch to ${isDark ? "Light" : "Dark"} Mode`
+                  : "Change Theme"}
+              </span>
+
+              <span className="text-xs text-muted-foreground">
+                {mounted ? (isDark ? "Dark" : "Light") : ""}
+              </span>
             </button>
+
+            {/* Mobile Resume */}
+            <Link
+              href="/assets/resume.pdf"
+              download="Md-Ashaduzzaman-Ashik-Resume.pdf"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Download Resume
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </nav>
       )}

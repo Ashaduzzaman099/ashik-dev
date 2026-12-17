@@ -1,3 +1,4 @@
+
 import { cn } from "@/lib/utils";
 import type { HTMLAttributes } from "react";
 
@@ -13,9 +14,9 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-card p-5 sm:p-6",
+        "rounded-xl border border-border bg-card text-card-foreground p-5 transition-all duration-200 sm:p-6",
         hoverable &&
-        "transition-colors duration-200 hover:border-primary/40",
+        "hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5",
         className
       )}
       {...props}

@@ -23,43 +23,46 @@ export default function AcademicFoundationSection() {
           />
 
           <div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111C26] p-7">
+            {/* Academic Overview */}
+            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7">
               <div>
-                <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-xl bg-[#40D99A]/10 text-[#40D99A]">
-                  <GraduationCap size={28} />
+                <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary">
+                  <GraduationCap size={28} aria-hidden="true" />
                 </div>
 
-                <p className="text-sm font-medium tracking-wider text-[#40D99A]">
+                <p className="text-sm font-medium tracking-wider text-primary">
                   {academicFoundation.shortName}
                 </p>
 
-                <h3 className="mt-3 text-2xl font-semibold text-[#F4F7FA]">
+                <h3 className="mt-3 text-2xl font-semibold text-card-foreground">
                   {academicFoundation.field}
                 </h3>
 
-                <p className="mt-4 text-sm leading-7 text-[#A0ACB8]">
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">
                   {academicFoundation.description}
                 </p>
               </div>
 
-              <div className="mt-10 space-y-3 border-t border-white/10 pt-5 text-sm">
-                <p className="text-[#A0ACB8]">
+              <div className="mt-10 space-y-3 border-t border-border pt-5 text-sm">
+                <p className="text-muted-foreground">
                   Institution:{" "}
-                  <span className="text-[#F4F7FA]">
+                  <span className="font-medium text-card-foreground">
                     {academicFoundation.institution}
                   </span>
                 </p>
-                <p className="text-[#A0ACB8]">
+
+                <p className="text-muted-foreground">
                   Graduation:{" "}
-                  <span className="text-[#F4F7FA]">
+                  <span className="font-medium text-card-foreground">
                     {academicFoundation.graduation}
                   </span>
                 </p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#111C26]/60 p-7">
-              <p className="text-sm font-medium tracking-wider text-[#A0ACB8]">
+            {/* Core Knowledge Areas */}
+            <div className="rounded-2xl border border-border bg-surface/70 p-7">
+              <p className="text-sm font-medium tracking-wider text-muted-foreground">
                 CORE KNOWLEDGE AREAS
               </p>
 
@@ -70,10 +73,15 @@ export default function AcademicFoundationSection() {
                   return (
                     <div
                       key={area}
-                      className="rounded-xl border border-white/10 bg-[#0B1118] p-5 transition-colors hover:border-[#40D99A]/40"
+                      className="rounded-xl border border-border bg-background p-5 transition-all duration-200 hover:border-primary/40 hover:shadow-md hover:shadow-primary/5"
                     >
-                      <Icon className="mb-4 text-[#40D99A]" size={22} />
-                      <h3 className="text-sm font-medium text-[#F4F7FA]">
+                      <Icon
+                        className="mb-4 text-primary"
+                        size={22}
+                        aria-hidden="true"
+                      />
+
+                      <h3 className="text-sm font-medium text-foreground">
                         {area}
                       </h3>
                     </div>

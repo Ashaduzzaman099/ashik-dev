@@ -136,7 +136,7 @@ export function HeroSection() {
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5">
                 <span className="h-2 w-2 rounded-full bg-accent" />
 
-                <span className="text-xs font-medium tracking-wide text-secondary">
+                <span className="text-xs font-medium tracking-wide text-muted-foreground">
                   SOFTWARE ENGINEERING & IT SYSTEMS
                 </span>
               </div>
@@ -158,7 +158,7 @@ export function HeroSection() {
               </h1>
 
               {/* Professional Roles */}
-              <p className="mt-6 max-w-xl text-base leading-8 text-secondary sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
                 Software Developer
                 <span className="mx-2 text-accent">|</span>
                 Backend Engineer
@@ -167,7 +167,7 @@ export function HeroSection() {
               </p>
 
               {/* Description */}
-              <p className="mt-5 max-w-xl text-base leading-8 text-secondary">
+              <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground">
                 I build practical digital solutions, reliable backend systems,
                 and software that solves real-world problems.
               </p>
@@ -265,7 +265,7 @@ export function HeroSection() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
                   </div>
 
-                  <div className="flex items-center gap-2 text-secondary">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <Braces size={15} className="text-accent" />
 
                     <span className="text-xs font-medium">
@@ -273,7 +273,7 @@ export function HeroSection() {
                     </span>
                   </div>
 
-                  <span className="font-mono text-[10px] text-secondary">
+                  <span className="font-mono text-[10px] text-muted-foreground">
                     001
                   </span>
                 </div>
@@ -303,7 +303,7 @@ export function HeroSection() {
                       Md Ashaduzzaman Ashik
                     </h3>
 
-                    <p className="mt-2 text-sm leading-6 text-secondary">
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
                       Software Developer & Backend Engineer
                     </p>
                   </div>
@@ -314,7 +314,7 @@ export function HeroSection() {
                 ===================================== */}
 
                 <div className="mt-6 space-y-3">
-                  <p className="mb-3 font-mono text-xs text-secondary">
+                  <p className="mb-3 font-mono text-xs text-muted-foreground">
                     {"// TECHNICAL FOCUS"}
                   </p>
 
@@ -341,7 +341,7 @@ export function HeroSection() {
                             </h3>
                           </div>
 
-                          <p className="mt-1 text-xs text-secondary">
+                          <p className="mt-1 text-xs text-muted-foreground">
                             {item.description}
                           </p>
                         </div>
@@ -355,7 +355,7 @@ export function HeroSection() {
                 ===================================== */}
 
                 <div className="mt-7 border-t border-border pt-5">
-                  <p className="mb-4 font-mono text-xs text-secondary">
+                  <p className="mb-4 font-mono text-xs text-muted-foreground">
                     {"// TECHNOLOGY INDICATORS"}
                   </p>
 
@@ -363,7 +363,7 @@ export function HeroSection() {
                     {technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="cursor-default rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs text-secondary transition-all duration-200 hover:border-accent/50 hover:bg-accent/5 hover:text-accent"
+                        className="cursor-default rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs text-muted-foreground transition-all duration-200 hover:border-accent/50 hover:bg-accent/5 hover:text-accent"
                       >
                         {technology}
                       </span>
@@ -375,7 +375,7 @@ export function HeroSection() {
               </div>
 
               {/* Panel Footer */}
-              <p className="mt-4 text-center font-mono text-[10px] tracking-[0.2em] text-secondary">
+              <p className="mt-4 text-center font-mono text-[10px] tracking-[0.2em] text-muted-foreground">
                 THINK · BUILD · SOLVE
               </p>
             </motion.div>
@@ -387,7 +387,7 @@ export function HeroSection() {
 
           <div className="mt-20 border-t border-border pt-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs font-semibold tracking-[0.15em] text-secondary">
+              <p className="text-xs font-semibold tracking-[0.15em] text-muted-foreground">
                 AREAS OF ENGINEERING FOCUS
               </p>
 
@@ -400,7 +400,7 @@ export function HeroSection() {
                 ].map((item) => (
                   <span
                     key={item}
-                    className="text-sm text-secondary transition-colors hover:text-accent"
+                    className="text-sm text-muted-foreground transition-colors hover:text-accent"
                   >
                     {item}
                   </span>

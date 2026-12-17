@@ -29,8 +29,8 @@ const categoryIcons = [
 
 const statusStyles: Record<SkillStatus, string> = {
   practical: "border-accent/30 bg-accent/10 text-accent",
-  developing: "border-blue-500/30 bg-blue-500/10 text-blue-400",
-  learning: "border-border bg-background text-secondary",
+  developing: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  learning: "border-border bg-background text-muted-foreground",
 };
 
 export function TechnicalArsenalSection() {
@@ -90,7 +90,7 @@ export function TechnicalArsenalSection() {
                     </div>
                   </div>
 
-                  <p className="mt-4 min-h-10 text-sm leading-5 text-secondary">
+                  <p className="mt-4 min-h-10 text-sm leading-5 text-muted-foreground">
                     {category.description}
                   </p>
 
@@ -119,7 +119,7 @@ export function TechnicalArsenalSection() {
               aria-hidden="true"
             />
 
-            <p className="text-sm leading-7 text-secondary">
+            <p className="text-sm leading-7 text-muted-foreground">
               Technical capabilities are presented according to practical
               project work and current learning progress. No arbitrary
               skill percentages or unsupported expertise claims.

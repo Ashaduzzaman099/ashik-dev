@@ -31,7 +31,7 @@ export function EngineerProfileSection() {
                 {engineerProfile.introduction}
               </p>
 
-              <p className="mt-6 leading-8 text-secondary">
+              <p className="mt-6 leading-8 text-muted-foreground">
                 {engineerProfile.approach}
               </p>
 
@@ -39,7 +39,7 @@ export function EngineerProfileSection() {
                 {engineerProfile.interests.map((interest) => (
                   <span
                     key={interest}
-                    className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-secondary transition-colors hover:border-accent/50 hover:text-accent"
+                    className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent"
                   >
                     {interest}
                   </span>
@@ -67,7 +67,7 @@ export function EngineerProfileSection() {
                           {item.title}
                         </h3>
 
-                        <p className="mt-2 text-sm leading-6 text-secondary">
+                        <p className="mt-2 text-sm leading-6 text-muted-foreground">
                           {item.description}
                         </p>
                       </div>
@@ -80,7 +80,7 @@ export function EngineerProfileSection() {
 
           <div className="mt-10 flex items-center gap-3 border-t border-border pt-6">
             <ArrowUpRight size={17} className="text-accent" />
-            <p className="text-sm text-secondary">
+            <p className="text-sm text-muted-foreground">
               Focused on building useful technology through continuous learning
               and practical implementation.
             </p>

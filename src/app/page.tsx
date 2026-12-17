@@ -31,15 +31,15 @@ import { TechnicalArsenalSection } from "@/sections/technical-arsenal/technical-
 //         </p>
 
 //         <div className="mt-10 flex flex-wrap gap-3">
-//           <span className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-secondary-foreground">
+//           <span className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-muted-foreground-foreground">
 //             Full-Stack Development
 //           </span>
 
-//           <span className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-secondary-foreground">
+//           <span className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-muted-foreground-foreground">
 //             Backend Engineering
 //           </span>
 
-//           <span className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-secondary-foreground">
+//           <span className="rounded-md border border-border bg-surface px-4 py-2 text-sm text-muted-foreground-foreground">
 //             Business Automation
 //           </span>
 //         </div>

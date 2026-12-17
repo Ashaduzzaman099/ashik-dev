@@ -13,7 +13,7 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-primary-foreground hover:opacity-90",
   secondary:
-    "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+    "bg-secondary text-muted-foreground-foreground hover:bg-secondary/80",
   outline:
     "border border-border bg-transparent text-foreground hover:bg-accent/10",
   ghost:

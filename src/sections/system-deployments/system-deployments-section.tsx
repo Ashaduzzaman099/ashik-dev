@@ -39,13 +39,13 @@ export default function SystemDeploymentsSection() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-[#A0ACB8]">
+          <div className="mt-12 flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted-foreground">
               Each project represents a practical approach to solving a
               technical or operational problem.
             </p>
 
-            <span className="text-xs tracking-wider text-[#40D99A]">
+            <span className="text-xs tracking-wider text-primary">
               03 SYSTEMS / FEATURED
             </span>
           </div>
