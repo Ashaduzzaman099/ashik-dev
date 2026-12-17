@@ -38,10 +38,10 @@ export function VideoResumeDialog({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-accent bg-surface px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Play size={16} />
-        Watch Video Resume
+        Video Resume
       </button>
 
       <dialog

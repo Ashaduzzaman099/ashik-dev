@@ -14,8 +14,12 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 
 import { Container } from "@/components/shared/container";
+import { VideoResumeDialog } from "@/components/shared/video-resume-dialog";
 import { AnimatedText } from "@/components/ui/animated-text";
 import { Reveal } from "@/components/ui/reveal";
+import Image from "next/image";
+
+
 
 const technologies = [
   "Next.js",
@@ -117,38 +121,68 @@ export function HeroSection() {
                 and software that solves real-world problems.
               </p>
 
+
               {/* CTA */}
-              <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <Link
-                  href="/#projects"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-[#0B1118] transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  Explore My Work
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/assets/resume.pdf"
-                  download="Md-Ashaduzzaman-Ashik-Resume.pdf"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  <Download size={17} aria-hidden="true" />
-                  Download Resume
-                </Link>
+              <div className="mt-9 flex w-full flex-col gap-5 sm:max-w-xl">
 
+                {/* Primary Actions */}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-                <Link
-                  href="/#contact"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  {"Let's Connect"}
-                  <ArrowDownRight size={17} aria-hidden="true" />
-                </Link>
+                  <Link
+                    href="/#projects"
+                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-[#0B1118] transition-all duration-200 hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    Explore My Work
+                    <ArrowUpRight
+                      size={17}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </Link>
+
+                  <VideoResumeDialog
+                    videoId="16wZCqLXf5rPPQfFNlwkWy2CZu5fwBRu5"
+                  />
+
+                </div>
+
+                {/* Secondary Actions */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/70 pt-4">
+
+                  <Link
+                    href="/assets/resume.pdf"
+                    download="Md-Ashaduzzaman-Ashik-Resume.pdf"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <Download
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                    />
+                    Download Resume
+                  </Link>
+
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-4 w-px bg-border sm:block"
+                  />
+
+                  <Link
+                    href="/#contact"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    {"Let's"} Connect
+                    <ArrowDownRight
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
+                  </Link>
+
+                </div>
               </div>
-
-              <p id="resume-note" className="mt-2 text-xs text-secondary">
-                Resume download will be enabled when the PDF is available.
-              </p>
             </motion.div>
+
 
             {/* Developer Command Center */}
             <motion.div
@@ -173,24 +207,36 @@ export function HeroSection() {
                   </span>
                 </div>
 
-                {/* Identity */}
-                <div className="py-7">
-                  <p className="font-mono text-xs text-accent">
-                    &gt; professional_identity
-                  </p>
+                <div className="flex items-center gap-5">
+                  <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-xl border border-border">
+                    <Image
+                      src="/assets/profile.png"
+                      alt="Md Ashaduzzaman Ashik"
+                      fill
+                      priority
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
 
-                  <h2 className="mt-3 font-heading text-2xl font-semibold text-primary">
-                    Software Engineer
-                  </h2>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase tracking-widest text-accent">
+                      Professional Identity
+                    </p>
 
-                  <p className="mt-2 text-sm leading-6 text-secondary">
-                    Building reliable systems and practical software solutions.
-                  </p>
+                    <h3 className="mt-2 text-xl font-semibold text-foreground">
+                      Md Ashaduzzaman Ashik
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-6 text-secondary">
+                      Software Developer & Backend Engineer
+                    </p>
+                  </div>
                 </div>
 
                 {/* Focus Areas */}
                 <div className="space-y-3">
-                  <p className="mb-3 font-mono text-xs text-secondary">
+                  <p className="mb-3 mt-2 font-mono text-xs text-secondary">
                     {"// TECHNICAL FOCUS"}
                   </p>
 
