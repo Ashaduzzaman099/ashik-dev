@@ -2,25 +2,26 @@
 "use client";
 
 import {
-  ArrowDownRight,
   ArrowUpRight,
   Braces,
   Code2,
   Database,
   Download,
-  Workflow,
+  Workflow
 } from "lucide-react";
+import { useState, type FormEvent } from "react";
+
 import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/shared/container";
+import { TerminalDialog } from "@/components/shared/terminal-dialog";
 import { VideoResumeDialog } from "@/components/shared/video-resume-dialog";
 import { AnimatedText } from "@/components/ui/animated-text";
 import { Reveal } from "@/components/ui/reveal";
-import Image from "next/image";
 
-
-
+// Technology Stack
 const technologies = [
   "Next.js",
   "React",
@@ -30,6 +31,7 @@ const technologies = [
   "Google Apps Script",
 ];
 
+// Engineering Focus Areas
 const focusAreas = [
   {
     number: "01",
@@ -51,9 +53,51 @@ const focusAreas = [
   },
 ];
 
+// Terminal Commands
+const terminalCommands: Record<string, string> = {
+  help: "Available commands: whoami, focus, stack, about, clear",
+  whoami:
+    "Md Ashaduzzaman Ashik — Software Developer & Backend Engineer.",
+  focus:
+    "Backend Engineering | Full-Stack Development | Business Automation",
+  stack:
+    "Next.js | React | TypeScript | Node.js | PostgreSQL | Google Apps Script",
+  about:
+    "I build practical digital solutions and reliable software systems.",
+};
+
 export function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
 
+  // Terminal State
+  const [terminalInput, setTerminalInput] = useState("");
+  const [terminalOutput, setTerminalOutput] = useState(
+    "Welcome to Ashik.dev terminal. Type 'help' to explore."
+  );
+
+  // Terminal Handler
+  function handleTerminalSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const command = terminalInput.trim().toLowerCase();
+
+    if (!command) return;
+
+    if (command === "clear") {
+      setTerminalOutput("");
+      setTerminalInput("");
+      return;
+    }
+
+    const output =
+      terminalCommands[command] ??
+      `Command not found: ${command}. Type 'help' for available commands.`;
+
+    setTerminalOutput(`> ${command}\n${output}`);
+    setTerminalInput("");
+  }
+
+  // Motion Settings
   const reveal = {
     hidden: {
       opacity: 0,
@@ -77,26 +121,32 @@ export function HeroSection() {
         className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-32"
       >
         <Container size="xl">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            {/* Professional Identity */}
+          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+            {/* =========================================
+                PROFESSIONAL IDENTITY
+            ========================================= */}
+
             <motion.div
               initial="hidden"
               animate="visible"
               variants={reveal}
               className="flex flex-col items-start"
             >
+              {/* Identity Badge */}
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5">
                 <span className="h-2 w-2 rounded-full bg-accent" />
+
                 <span className="text-xs font-medium tracking-wide text-secondary">
                   SOFTWARE ENGINEERING & IT SYSTEMS
                 </span>
               </div>
 
+              {/* Introduction */}
               <p className="mb-4 text-sm font-medium tracking-wide text-accent">
-                {"HELLO, I'M MD ASHADUZZAMAN ASHIK"}
+                {"HELLO, I'M ASHADUZZAMAN ASHIK"}
               </p>
 
-
+              {/* Main Heading */}
               <h1
                 id="hero-heading"
                 className="max-w-3xl font-heading text-4xl font-bold leading-[1.12] tracking-tight text-primary sm:text-5xl lg:text-6xl"
@@ -107,7 +157,7 @@ export function HeroSection() {
                 </span>
               </h1>
 
-
+              {/* Professional Roles */}
               <p className="mt-6 max-w-xl text-base leading-8 text-secondary sm:text-lg">
                 Software Developer
                 <span className="mx-2 text-accent">|</span>
@@ -116,23 +166,27 @@ export function HeroSection() {
                 IT Systems Problem Solver
               </p>
 
+              {/* Description */}
               <p className="mt-5 max-w-xl text-base leading-8 text-secondary">
                 I build practical digital solutions, reliable backend systems,
                 and software that solves real-world problems.
               </p>
 
 
-              {/* CTA */}
+              {/* =========================================
+    CALL TO ACTION
+========================================= */}
+
               <div className="mt-9 flex w-full flex-col gap-5 sm:max-w-xl">
 
                 {/* Primary Actions */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-
                   <Link
                     href="/#projects"
                     className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-[#0B1118] transition-all duration-200 hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     Explore My Work
+
                     <ArrowUpRight
                       size={17}
                       aria-hidden="true"
@@ -143,48 +197,53 @@ export function HeroSection() {
                   <VideoResumeDialog
                     videoId="16wZCqLXf5rPPQfFNlwkWy2CZu5fwBRu5"
                   />
-
                 </div>
 
-                {/* Secondary Actions */}
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/70 pt-4">
 
+                {/* Secondary Actions */}
+                <div className="grid grid-cols-1 gap-3 border-t border-border/70 pt-5 sm:grid-cols-3">
+
+                  {/* Interactive Terminal */}
+                  <TerminalDialog />
+
+                  {/* Download Resume */}
                   <Link
                     href="/assets/resume.pdf"
                     download="Md-Ashaduzzaman-Ashik-Resume.pdf"
-                    className="group inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm font-medium text-primary transition-all duration-300 hover:border-accent/50 hover:bg-accent/[0.06] hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <Download
                       size={16}
                       aria-hidden="true"
                       className="transition-transform duration-200 group-hover:-translate-y-0.5"
                     />
+
                     Download Resume
                   </Link>
 
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-4 w-px bg-border sm:block"
-                  />
-
+                  {/* Contact */}
                   <Link
                     href="/#contact"
-                    className="group inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm font-medium text-primary transition-all duration-300 hover:border-accent/50 hover:bg-accent/[0.06] hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
-                    {"Let's"} Connect
-                    <ArrowDownRight
+                    {" Let's"} Connect
+
+                    <ArrowUpRight
                       size={16}
                       aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </Link>
-
                 </div>
+
               </div>
+
             </motion.div>
 
+            {/* =========================================
+                DEVELOPER COMMAND CENTER
+            ========================================= */}
 
-            {/* Developer Command Center */}
             <motion.div
               initial="hidden"
               animate="visible"
@@ -192,20 +251,36 @@ export function HeroSection() {
               transition={{ delay: shouldReduceMotion ? 0 : 0.15 }}
               className="relative"
             >
+              {/* Main Window */}
               <div className="rounded-2xl border border-border bg-surface p-4 shadow-2xl shadow-black/10 sm:p-6">
-                {/* Panel Header */}
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <div className="flex items-center gap-2">
-                    <Braces className="text-accent" size={19} />
-                    <span className="text-sm font-semibold text-primary">
+
+                {/* OS Window Header */}
+                <div className="mb-5 flex items-center justify-between border-b border-border pb-4">
+                  <div
+                    className="flex items-center gap-2"
+                    aria-hidden="true"
+                  >
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
+                  </div>
+
+                  <div className="flex items-center gap-2 text-secondary">
+                    <Braces size={15} className="text-accent" />
+
+                    <span className="text-xs font-medium">
                       Engineering Overview
                     </span>
                   </div>
 
-                  <span className="font-mono text-xs text-secondary">
-                    PROFILE / 001
+                  <span className="font-mono text-[10px] text-secondary">
+                    001
                   </span>
                 </div>
+
+                {/* =====================================
+                    PROFILE IDENTITY
+                ===================================== */}
 
                 <div className="flex items-center gap-5">
                   <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-xl border border-border">
@@ -234,9 +309,12 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                {/* Focus Areas */}
-                <div className="space-y-3">
-                  <p className="mb-3 mt-2 font-mono text-xs text-secondary">
+                {/* =====================================
+                    ENGINEERING FOCUS
+                ===================================== */}
+
+                <div className="mt-6 space-y-3">
+                  <p className="mb-3 font-mono text-xs text-secondary">
                     {"// TECHNICAL FOCUS"}
                   </p>
 
@@ -246,9 +324,9 @@ export function HeroSection() {
                     return (
                       <div
                         key={item.number}
-                        className="flex items-center gap-4 rounded-xl border border-border bg-background/50 p-4 transition-colors hover:border-accent/50"
+                        className="group flex items-center gap-4 rounded-xl border border-border bg-background/50 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/[0.03]"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent/15">
                           <Icon size={19} aria-hidden="true" />
                         </div>
 
@@ -272,7 +350,10 @@ export function HeroSection() {
                   })}
                 </div>
 
-                {/* Technology Indicators */}
+                {/* =====================================
+                    TECHNOLOGY INDICATORS
+                ===================================== */}
+
                 <div className="mt-7 border-t border-border pt-5">
                   <p className="mb-4 font-mono text-xs text-secondary">
                     {"// TECHNOLOGY INDICATORS"}
@@ -282,22 +363,28 @@ export function HeroSection() {
                     {technologies.map((technology) => (
                       <span
                         key={technology}
-                        className="rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs text-secondary transition-colors hover:border-accent/50 hover:text-accent"
+                        className="cursor-default rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs text-secondary transition-all duration-200 hover:border-accent/50 hover:bg-accent/5 hover:text-accent"
                       >
                         {technology}
                       </span>
                     ))}
                   </div>
                 </div>
+
+
               </div>
 
+              {/* Panel Footer */}
               <p className="mt-4 text-center font-mono text-[10px] tracking-[0.2em] text-secondary">
                 THINK · BUILD · SOLVE
               </p>
             </motion.div>
           </div>
 
-          {/* Bottom Technical Indicators */}
+          {/* =========================================
+              BOTTOM TECHNICAL INDICATORS
+          ========================================= */}
+
           <div className="mt-20 border-t border-border pt-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-semibold tracking-[0.15em] text-secondary">

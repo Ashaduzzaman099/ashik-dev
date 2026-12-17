@@ -38,9 +38,13 @@ export function VideoResumeDialog({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-accent bg-surface px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="group relative inline-flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-lg border border-accent/60 bg-accent/10 px-5 py-3 text-sm font-semibold text-foreground animate-[video-pulse_1.8s_ease-in-out_infinite] transition-all duration-300 hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
-        <Play size={16} />
+        <Play
+          size={16}
+          className="transition-transform duration-300 group-hover:scale-110"
+          aria-hidden="true"
+        />
         Video Resume
       </button>
 
