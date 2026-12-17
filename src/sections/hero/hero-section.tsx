@@ -183,7 +183,7 @@ export function HeroSection() {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <Link
                     href="/#projects"
-                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-[#0B1118] transition-all duration-200 hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-[#fff] transition-all duration-200 hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     Explore My Work
 

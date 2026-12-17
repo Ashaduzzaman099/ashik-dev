@@ -1,5 +1,6 @@
 
 import { SiteFooter, SiteHeader } from "@/components/layout";
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 import type { Metadata, Viewport } from "next";
@@ -73,11 +74,13 @@ export default function RootLayout({
         className="min-h-screen bg-background text-foreground antialiased"
       >
         <ThemeProvider>
-          <SiteHeader />
+          <SmoothScrollProvider>
+            <SiteHeader />
 
-          {children}
+            {children}
 
-          <SiteFooter />
+            <SiteFooter />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

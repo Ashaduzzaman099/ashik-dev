@@ -16,6 +16,7 @@ export function ThemeProvider({
       disableTransitionOnChange
       {...props}
     >
+     
       {children}
     </NextThemesProvider>
   );

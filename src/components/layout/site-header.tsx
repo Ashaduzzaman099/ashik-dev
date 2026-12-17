@@ -25,7 +25,7 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { theme, resolvedTheme, setTheme } = useTheme();
+  const {  resolvedTheme, setTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -113,21 +113,32 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
 
-        {/* Brand */}
-        <Link
-          href="/"
-          aria-label="Ashik Dev - Homepage"
-          className="group inline-flex items-center gap-2"
-          onClick={() => setIsOpen(false)}
-        >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
-            A.
-          </span>
+        
+{/* Brand */}
+<Link
+  href="/"
+  aria-label="Ashik Dev - Homepage"
+  className="group inline-flex items-center gap-3"
+  onClick={() => setIsOpen(false)}
+>
+  {/* Logo Mark */}
+  <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-xl border border-sky-400/30 bg-primary text-base font-extrabold tracking-tight text-primary-foreground shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-primary/20">
+    A.
+    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-white/50" />
+  </span>
 
-          <span className="text-lg font-bold tracking-tight text-foreground">
-            ASHIK<span className="text-primary">.DEV</span>
-          </span>
-        </Link>
+  {/* Brand Typography */}
+  <span className="flex flex-col leading-none">
+    <span className="text-lg font-extrabold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">
+      ASHIK<span className="text-primary">.DEV</span>
+    </span>
+
+    <span className="mt-1.5 text-[9px] font-semibold tracking-[0.2em] text-muted-foreground">
+      SOFTWARE ENGINEER
+    </span>
+  </span>
+</Link>
+
 
         {/* Desktop Navigation */}
         <nav

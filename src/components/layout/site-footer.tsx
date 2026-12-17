@@ -2,6 +2,7 @@
 import { Container } from "@/components/shared/container";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { BackToTop } from "./back-to-top";
 
 const footerLinks = [
   { label: "About", href: "/#profile" },
@@ -11,13 +12,10 @@ const footerLinks = [
 ];
 
 export function SiteFooter() {
-
-
   return (
     <footer className="border-t border-border bg-background">
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-
           {/* Brand */}
           <div className="space-y-4">
             <Link
@@ -88,13 +86,7 @@ export function SiteFooter() {
             © 2026 ASHIK.DEV. All rights reserved.
           </p>
 
-          <Link
-            href="#top"
-            className="inline-flex w-fit items-center gap-2 rounded-md text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-          >
-            Back to top
-            <ArrowUp size={14} aria-hidden="true" />
-          </Link>
+          <BackToTop />
         </div>
       </Container>
     </footer>

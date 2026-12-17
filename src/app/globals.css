@@ -368,3 +368,7 @@ a[role="button"]:active {
 /* .text-secondary {
 	color: #ffffff99;
 } */
+
+html {
+  scroll-behavior: smooth;
+}
