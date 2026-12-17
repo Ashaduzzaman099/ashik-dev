@@ -1,6 +1,6 @@
 
 import { Container } from "@/components/shared/container";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { BackToTop } from "./back-to-top";
 
