@@ -28,8 +28,9 @@ export const technicalSkillCategories: SkillCategory[] = [
       { name: "CSS", status: "practical" },
       { name: "JavaScript", status: "practical" },
       { name: "React", status: "practical" },
-      { name: "Next.js", status: "developing" },
-      { name: "TypeScript", status: "developing" },
+
+      { name: "TypeScript", status: "practical" },
+      { name: "Next.js", status: "learning" },
     ],
   },
   {
@@ -37,8 +38,8 @@ export const technicalSkillCategories: SkillCategory[] = [
     title: "Backend Engineering",
     description: "Developing server-side applications and APIs.",
     skills: [
-      { name: "Node.js", status: "developing" },
-      { name: "Express.js", status: "developing" },
+      { name: "Node.js", status: "practical" },
+      { name: "Express.js", status: "practical" },
       { name: "REST APIs", status: "developing" },
     ],
   },
@@ -47,8 +48,8 @@ export const technicalSkillCategories: SkillCategory[] = [
     title: "Database & Data Management",
     description: "Working with structured data and relational databases.",
     skills: [
-      { name: "PostgreSQL", status: "developing" },
-      { name: "SQL", status: "developing" },
+      { name: "PostgreSQL", status: "practical" },
+      { name: "SQL", status: "practical" },
     ],
   },
   {
@@ -56,17 +57,26 @@ export const technicalSkillCategories: SkillCategory[] = [
     title: "Development Tools",
     description: "Tools for development and version control workflows.",
     skills: [
-      { name: "Git", status: "learning" },
-      { name: "GitHub", status: "learning" },
+      { name: "Git", status: "practical" },
+      { name: "GitHub", status: "practical" },
       { name: "VS Code", status: "practical" },
     ],
   },
   {
     id: "deployment",
-    title: "Deployment",
-    description: "Modern application hosting and deployment.",
-    skills: [{ name: "Vercel", status: "learning" }],
+    title: "Deployment & DevOps",
+    description:
+      "Cloud infrastructure, container orchestration, and automated CI/CD pipelines.",
+    skills: [
+      { name: "Vercel", status: "practical" },
+      { name: "Docker", status: "learning" },
+      { name: "AWS (EC2 / S3 / ECS)", status: "learning" },
+      // { name: "Kubernetes", status: "practical" },
+      { name: "Nginx", status: "learning" },
+      // { name: "Terraform", status: "practical" },
+    ],
   },
+
   {
     id: "automation",
     title: "Automation & Business Systems",
