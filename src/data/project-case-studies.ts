@@ -150,6 +150,21 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       },
     ],
 
+    visuals: [
+      {
+        type: "screenshot",
+        src: "/assets/projects/eventhive/project_overview.png",
+        alt: "EventHive project overview",
+        caption: "EventHive — Project Overview",
+      },
+      {
+        type: "diagram",
+        src: "/assets/projects/eventhive/ERD.png",
+        alt: "EventHive database entity relationship diagram",
+        caption: "Database Design — Entity Relationship Diagram",
+      },
+    ],
+
     learningOutcomes: [
       "Building modular REST API architecture",
       "Separating business logic from database access",
@@ -201,6 +216,33 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       },
     ],
 
+    visuals: [
+      {
+        type: "screenshot",
+        src: "/assets/projects/stock-management/dashboard.png",
+        alt: "Stock Management Dashboard",
+        caption: "Inventory Dashboard",
+      },
+      {
+        type: "screenshot",
+        src: "/assets/projects/stock-management/products.png",
+        alt: "Stock Management Product List",
+        caption: "Product Management",
+      },
+      {
+        type: "screenshot",
+        src: "/assets/projects/stock-management/current-stock.png",
+        alt: "Current Stock Overview",
+        caption: "Current Stock Tracking",
+      },
+      {
+        type: "screenshot",
+        src: "/assets/projects/stock-management/transactions.png",
+        alt: "Stock Transactions",
+        caption: "Stock Transactions",
+      },
+    ],
+
     learningOutcomes: [
       "Using Google Apps Script for business automation",
       "Working with spreadsheet-based data management",
@@ -218,6 +260,27 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     technologies: [],
 
     coreFeatures: [],
+
+    visuals: [
+      {
+        type: "screenshot",
+        src: "/assets/projects/invoice-generator/invoice-form.png",
+        alt: "Invoice Generator Form",
+        caption: "Invoice Creation Form",
+      },
+      {
+        type: "screenshot",
+        src: "/assets/projects/invoice-generator/invoice-preview.png",
+        alt: "Invoice Generator Preview",
+        caption: "Invoice Preview",
+      },
+      {
+        type: "screenshot",
+        src: "/assets/projects/invoice-generator/final-invoice.png",
+        alt: "Generated Final Invoice",
+        caption: "Final Invoice Output",
+      },
+    ],
 
     learningOutcomes: [],
   },

@@ -16,6 +16,7 @@ export type Project = {
   caseStudyUrl: string;
   featured: boolean;
   visualType: "backend" | "automation" | "productivity";
+  image: string;
 };
 
 export const projects: Project[] = [
@@ -39,6 +40,7 @@ export const projects: Project[] = [
     caseStudyUrl: "/projects/eventhive",
     featured: true,
     visualType: "backend",
+    image: "/assets/projects/eventhive/project_overview.png",
   },
   {
     slug: "stock-management",
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     caseStudyUrl: "/projects/stock-management",
     featured: true,
     visualType: "automation",
+    image: "/assets/projects/stock-management/dashboard.png",
   },
   {
     slug: "invoice-generator",
@@ -69,5 +72,6 @@ export const projects: Project[] = [
     caseStudyUrl: "/projects/invoice-generator",
     featured: true,
     visualType: "productivity",
+    image: "/assets/projects/invoice-generator/invoice-form.png",
   },
 ];

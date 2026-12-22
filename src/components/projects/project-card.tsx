@@ -7,6 +7,7 @@ import {
   GitBranch,
   Workflow,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import type { Project } from "@/data/projects";
@@ -49,32 +50,41 @@ export default function ProjectCard({
           }`}
       >
         {/* Project Visual */}
-        <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-background p-6 sm:p-8">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-primary/10" />
-          <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full border border-primary/10" />
+        <div className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-background">
+          <Image
+            src={project.image}
+            alt={`${project.title} project preview`}
+            fill
+            sizes={
+              featured
+                ? "(max-width: 1024px) 100vw, 50vw"
+                : "(max-width: 768px) 100vw, 50vw"
+            }
+            className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          />
 
-          <div className="relative flex items-center justify-between">
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-background/60" />
+
+          <div className="relative z-10 flex items-center justify-between p-6 sm:p-8">
             <span className="text-xs font-medium tracking-[0.18em] text-primary">
               {visual.label}
             </span>
 
-            <span className="rounded-full border border-border bg-surface/50 px-3 py-1 text-[10px] text-muted-foreground">
+            <span className="rounded-full border border-border bg-surface/80 px-3 py-1 text-[10px] text-muted-foreground backdrop-blur-sm">
               {visual.code}
             </span>
           </div>
 
-          <div className="relative flex items-center justify-center py-8">
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-primary/20 bg-primary/5 text-primary transition-transform duration-300 group-hover:scale-110">
-              <Icon size={36} strokeWidth={1.4} aria-hidden="true" />
-            </div>
-          </div>
-
-          <div className="relative flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">
+          <div className="relative z-10 flex items-center justify-between p-6 sm:p-8">
+            <span className="text-xs text-foreground">
               PROJECT / {project.slug.toUpperCase()}
             </span>
 
-            <Code2 size={16} className="text-primary/70" aria-hidden="true" />
+            <Code2
+              size={16}
+              className="text-primary"
+              aria-hidden="true"
+            />
           </div>
         </div>
 

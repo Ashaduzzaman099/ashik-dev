@@ -276,28 +276,57 @@ export default function ProjectCaseStudy({
             </section>
           )}
 
+
         {/* Visuals */}
         {caseStudy.visuals && caseStudy.visuals.length > 0 && (
           <section className="mt-20">
-            <h2 className="text-2xl font-semibold text-foreground">
-              Project Visuals
-            </h2>
+            <div>
+              <p className="text-xs font-medium tracking-[0.18em] text-primary">
+                PROJECT GALLERY
+              </p>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <h2 className="mt-3 text-2xl font-semibold text-foreground sm:text-3xl">
+                Project Visuals
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+                A closer look at the project interface, system design, and
+                implementation.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
               {caseStudy.visuals.map((visual) => (
-                <figure key={visual.src}>
-                  <div className="overflow-hidden rounded-xl border border-border bg-card">
-                    <Image
-                      src={visual.src}
-                      alt={visual.alt}
-                      width={800}
-                      height={600}
-                      className="h-auto w-full object-cover"
-                    />
+                <figure key={visual.src} className="group min-w-0">
+                  <div
+                    className={`relative overflow-hidden rounded-2xl border border-border bg-card p-2 transition-all duration-300 hover:border-primary/40 ${visual.type === "diagram"
+                        ? "md:col-span-2"
+                        : ""
+                      }`}
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-xl bg-background ${visual.type === "diagram"
+                          ? "min-h-[260px]"
+                          : "min-h-[220px]"
+                        }`}
+                    >
+                      <Image
+                        src={visual.src}
+                        alt={visual.alt}
+                        width={1600}
+                        height={1000}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className={`h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] ${visual.type === "diagram"
+                            ? "object-contain"
+                            : "object-contain"
+                          }`}
+                      />
+                    </div>
                   </div>
 
                   {visual.caption && (
-                    <figcaption className="mt-3 text-sm text-muted-foreground">
+                    <figcaption className="mt-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                       {visual.caption}
                     </figcaption>
                   )}
@@ -306,6 +335,7 @@ export default function ProjectCaseStudy({
             </div>
           </section>
         )}
+
 
         {/* Learning Outcomes */}
         {caseStudy.learningOutcomes &&
