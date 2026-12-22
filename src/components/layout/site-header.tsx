@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { useTheme } from "next-themes";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -25,7 +26,7 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const {  resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -113,31 +114,37 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
 
-        
-{/* Brand */}
-<Link
-  href="/"
-  aria-label="Ashik Dev - Homepage"
-  className="group inline-flex items-center gap-3"
-  onClick={() => setIsOpen(false)}
->
-  {/* Logo Mark */}
-  <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-xl border border-sky-400/30 bg-primary text-base font-extrabold tracking-tight text-primary-foreground shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-primary/20">
-    A.
-    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-white/50" />
-  </span>
 
-  {/* Brand Typography */}
-  <span className="flex flex-col leading-none">
-    <span className="text-lg font-extrabold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">
-      ASHIK<span className="text-primary">.DEV</span>
-    </span>
+        {/* Brand */}
+        <Link
+          href="/"
+          aria-label="Ashik Dev - Homepage"
+          className="group inline-flex items-center gap-3"
+          onClick={() => setIsOpen(false)}
+        >
+          {/* Logo Mark */}
+          <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-xl border border-primary/30 bg-[#0B1118] shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md group-hover:shadow-primary/20">
+            <Image
+              src="/assets/ashik-logo.png"
+              alt="ASHIK.DEV Logo"
+              fill
+              sizes="40px"
+              className="object-cover"
+              priority
+            />
+          </span>
 
-    <span className="mt-1.5 text-[9px] font-semibold tracking-[0.2em] text-muted-foreground">
-      SOFTWARE ENGINEER
-    </span>
-  </span>
-</Link>
+          {/* Brand Typography */}
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-extrabold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">
+              ASHIK<span className="text-primary">.DEV</span>
+            </span>
+
+            <span className="mt-1.5 text-[9px] font-semibold tracking-[0.2em] text-muted-foreground">
+              SOFTWARE ENGINEER
+            </span>
+          </span>
+        </Link>
 
 
         {/* Desktop Navigation */}
