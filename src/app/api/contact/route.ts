@@ -3,8 +3,6 @@ import { Resend } from "resend";
 
 import { contactSchema } from "@/lib/validations/contact";
 
-export const runtime = "nodejs";
-
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
 
