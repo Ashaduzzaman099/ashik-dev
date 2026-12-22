@@ -41,7 +41,7 @@ export default function ProjectCard({
   featured = false,
 }: ProjectCardProps) {
   const visual = visualConfig[project.visualType];
-  const Icon = visual.icon;
+
 
   return (
     <InteractiveCard className="h-full">
