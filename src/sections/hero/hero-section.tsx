@@ -195,7 +195,7 @@ export function HeroSection() {
                   </Link>
 
                   <VideoResumeDialog
-                    videoId="16wZCqLXf5rPPQfFNlwkWy2CZu5fwBRu5"
+                    videoId="1RyeTcQxKF4uk6LsZ4I2PiXwr1arTqfxN"
                   />
                 </div>
 
